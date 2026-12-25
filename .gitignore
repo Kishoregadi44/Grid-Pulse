@@ -21,3 +21,4 @@ frontend/public/static-api/
 
 # Editorial third-party imagery (excluded from public GitHub)
 frontend/src/assets/editorial/
+frontend/src/assets/hero/

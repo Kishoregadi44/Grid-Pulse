@@ -38,7 +38,7 @@ interface NavItem {
 }
 
 const SEASON_2026_ITEMS: readonly NavItem[] = [
-  { title: "Home", url: "/", icon: Home },
+  { title: "Overview", url: "/dashboard", icon: Home },
   {
     title: "Live Timing",
     url: "/live-timing",

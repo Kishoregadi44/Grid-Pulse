@@ -9,6 +9,7 @@
 An open-source Formula 1 analytics platform featuring a timestamp-driven race replay engine, synchronized telemetry comparison, historical driver and constructor analytics, FIA technical visualizations, and an F1 start-light reaction test.
 
 [![Release](https://img.shields.io/badge/release-v1.0.0-e10600?style=flat-square)](https://github.com/Kishoregadi44/Grid-Pulse/releases/tag/v1.0.0)
+[![Live Site](https://img.shields.io/badge/live-f1.gridpulse.workers.dev-e10600?style=flat-square)](https://f1.gridpulse.workers.dev/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1f2937?style=flat-square)](LICENSE)
 [![Frontend](https://img.shields.io/badge/frontend-React%20%2B%20TanStack%20Start-111827?style=flat-square)](frontend/)
 [![Backend](https://img.shields.io/badge/backend-Python%20%2B%20SQLite-111827?style=flat-square)](backend/)

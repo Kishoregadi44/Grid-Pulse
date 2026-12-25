@@ -38,7 +38,7 @@ try {
         throw "Expected 544 staged replay files in $OutputStaticApi\replay, found $StagedReplays."
     }
     Write-Host "Staged exactly $StagedReplays replay files (no duplicates)." -ForegroundColor Green
-    npx wrangler deploy --config $WranglerCfg --name grid-pulse
+    npx wrangler deploy --config $WranglerCfg --name f1
 } finally {
     Pop-Location
 }

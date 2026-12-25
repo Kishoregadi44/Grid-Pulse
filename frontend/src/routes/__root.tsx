@@ -16,6 +16,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppStateProvider } from "../lib/app-state";
 import { ReplayProvider } from "../lib/replay-provider";
 import { Toaster } from "../components/ui/sonner";
+import { CarLoader } from "../components/ui/CarLoader";
 
 function NotFoundComponent() {
   return (
@@ -106,6 +107,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
   shellComponent: RootShell,
   component: RootComponent,
+  pendingComponent: CarLoader,
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
 });

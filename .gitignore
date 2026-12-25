@@ -15,3 +15,6 @@ backend/dev-data/
 *.sqlite
 *.json.gz
 *.log
+
+# Local generated Cloudflare static deployment data (do not commit)
+frontend/public/static-api/

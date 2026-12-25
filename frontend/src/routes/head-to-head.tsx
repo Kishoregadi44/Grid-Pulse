@@ -635,19 +635,37 @@ function HeadToHead() {
                       }}
                     >
                       <div className="flex items-end justify-between gap-1">
-                        <img
-                          src={getDriverImage(c1)}
-                          alt={d1.fullName}
-                          className="h-[92px] w-[92px] object-contain object-bottom drop-shadow-[0_6px_12px_rgba(0,0,0,0.65)] transition-transform duration-200 group-hover:scale-105"
-                        />
+                        {getDriverImage(c1) ? (
+                          <img
+                            src={getDriverImage(c1)!}
+                            alt={d1.fullName}
+                            className="h-[92px] w-[92px] object-contain object-bottom drop-shadow-[0_6px_12px_rgba(0,0,0,0.65)] transition-transform duration-200 group-hover:scale-105"
+                          />
+                        ) : (
+                          <div
+                            className="grid h-[76px] w-[76px] place-items-center rounded-xl border border-white/15 bg-black/30 font-mono text-xl font-black tracking-tight text-white shadow-inner"
+                            style={{ borderBottom: `3px solid ${t1.color}` }}
+                          >
+                            {c1}
+                          </div>
+                        )}
                         <span className="mb-8 select-none text-[28px] font-black italic tracking-tighter text-white drop-shadow">
                           VS
                         </span>
-                        <img
-                          src={getDriverImage(c2)}
-                          alt={d2.fullName}
-                          className="h-[92px] w-[92px] object-contain object-bottom drop-shadow-[0_6px_12px_rgba(0,0,0,0.65)] transition-transform duration-200 group-hover:scale-105"
-                        />
+                        {getDriverImage(c2) ? (
+                          <img
+                            src={getDriverImage(c2)!}
+                            alt={d2.fullName}
+                            className="h-[92px] w-[92px] object-contain object-bottom drop-shadow-[0_6px_12px_rgba(0,0,0,0.65)] transition-transform duration-200 group-hover:scale-105"
+                          />
+                        ) : (
+                          <div
+                            className="grid h-[76px] w-[76px] place-items-center rounded-xl border border-white/15 bg-black/30 font-mono text-xl font-black tracking-tight text-white shadow-inner"
+                            style={{ borderBottom: `3px solid ${t2.color}` }}
+                          >
+                            {c2}
+                          </div>
+                        )}
                       </div>
                       <div className="mt-1 flex items-center justify-between gap-1.5 border-t border-white/[0.08] pt-1.5 text-[11px] font-bold text-white">
                         <span className="truncate">{d1.lastName}</span>
@@ -927,11 +945,17 @@ function HeadToHead() {
                             background: `linear-gradient(180deg, ${withAlpha(team.color, 0.38)} 0%, #070d19 100%)`,
                           }}
                         >
-                          <img
-                            src={getDriverImage(d.code)}
-                            alt={d.fullName}
-                            className="h-full w-full object-contain object-bottom pt-1"
-                          />
+                          {getDriverImage(d.code) ? (
+                            <img
+                              src={getDriverImage(d.code)!}
+                              alt={d.fullName}
+                              className="h-full w-full object-contain object-bottom pt-1"
+                            />
+                          ) : (
+                            <div className="grid h-full w-full place-items-center font-mono text-2xl font-black tracking-tight text-white">
+                              {d.code}
+                            </div>
+                          )}
                         </div>
                         {logo && (
                           <span

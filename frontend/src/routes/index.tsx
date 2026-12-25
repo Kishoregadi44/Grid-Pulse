@@ -346,15 +346,24 @@ function Home() {
                   onClick={() => setSelectedDriver(driverLeader.code)}
                   className="group flex items-center gap-3.5"
                 >
-                  <img
-                    src={getDriverImage(driverLeader.code)}
-                    alt={driverLeader.driver.fullName}
-                    width={76}
-                    height={96}
-                    loading="lazy"
-                    className="h-24 w-20 shrink-0 rounded-md border border-white/[0.08] object-cover object-top transition-transform group-hover:scale-[1.02]"
-                    style={{ borderLeft: `3px solid ${driverLeader.team.color}` }}
-                  />
+                  {getDriverImage(driverLeader.code) ? (
+                    <img
+                      src={getDriverImage(driverLeader.code)!}
+                      alt={driverLeader.driver.fullName}
+                      width={76}
+                      height={96}
+                      loading="lazy"
+                      className="h-24 w-20 shrink-0 rounded-md border border-white/[0.08] object-cover object-top transition-transform group-hover:scale-[1.02]"
+                      style={{ borderLeft: `3px solid ${driverLeader.team.color}` }}
+                    />
+                  ) : (
+                    <div
+                      className="grid h-24 w-20 shrink-0 place-items-center rounded-md border border-white/[0.08] bg-white/[0.03] font-mono text-lg font-black tracking-tight text-white/90"
+                      style={{ borderLeft: `3px solid ${driverLeader.team.color}` }}
+                    >
+                      {driverLeader.code}
+                    </div>
+                  )}
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-base font-extrabold transition-colors group-hover:text-[#e10600]">
                       {driverLeader.driver.fullName}
@@ -508,14 +517,14 @@ function Home() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 border-t border-white/[0.08] pt-2.5 text-[11px]">
+                <div className="grid grid-cols-3 gap-3 border-t border-white/[0.08] pt-2.5 text-[11px]">
                   <Fact
                     label="Winner"
                     value={
                       winnerMeta ? (
-                        <span className="inline-flex items-center gap-1.5">
+                        <span className="inline-flex min-w-0 max-w-full items-center gap-1.5">
                           <TeamBadge teamId={winnerMeta.teamId} />
-                          <span>{winnerMeta.lastName}</span>
+                          <span className="truncate">{winnerMeta.lastName}</span>
                         </span>
                       ) : (
                         "—"
@@ -526,9 +535,9 @@ function Home() {
                     label="Pole"
                     value={
                       poleMeta ? (
-                        <span className="inline-flex items-center gap-1.5">
+                        <span className="inline-flex min-w-0 max-w-full items-center gap-1.5">
                           <TeamBadge teamId={poleMeta.teamId} />
-                          <span>{poleMeta.lastName}</span>
+                          <span className="truncate">{poleMeta.lastName}</span>
                         </span>
                       ) : (
                         "—"

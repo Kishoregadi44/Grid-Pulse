@@ -287,7 +287,21 @@ async function fetchFromBackend<T>(
   params?: Record<string, string | number | undefined | null>,
 ): Promise<T | null> {
   const baseUrl = getAnalyticsApiBaseUrl();
-  if (!baseUrl) return null;
+  const staticPath = `/static-api${path}.json`;
+
+  if (!baseUrl) {
+    if (typeof window === "undefined") return null;
+    try {
+      const res = await fetch(staticPath, {
+        method: "GET",
+        headers: { Accept: "application/json" },
+      });
+      if (!res.ok) return null;
+      return (await res.json()) as T;
+    } catch {
+      return null;
+    }
+  }
 
   const url = new URL(`${baseUrl}${path}`);
   if (params) {

@@ -906,25 +906,42 @@ export function formatReplayClock(ms: number): string {
 
 // ---------- API fetchers ----------
 
-function resolveReplayApiBase(): string {
+const STATIC_REPLAY_VERSION = "v1";
+
+async function decodeStaticGzipJson<T>(res: Response): Promise<T> {
+  if (typeof DecompressionStream === "undefined" || !res.body) {
+    return res.json() as Promise<T>;
+  }
+  const ds = new DecompressionStream("gzip");
+  const decompressed = new Response(res.body.pipeThrough(ds));
+  return decompressed.json() as Promise<T>;
+}
+
+function resolveReplayApiBase(): string | null {
   const configured = getAnalyticsApiBaseUrl();
   if (configured) return configured;
   if (import.meta.env?.DEV) return "http://127.0.0.1:8000";
-  throw new Error("VITE_ANALYTICS_API_URL is required in production builds to load replay data.");
+  return null;
 }
 
 export async function fetchReplayTimeline(round: number): Promise<ReplayTimelineBundle> {
   const base = resolveReplayApiBase();
-  const res = await fetch(`${base}/api/v1/2026/rounds/${round}/replay`);
+  const url = base
+    ? `${base}/api/v1/2026/rounds/${round}/replay`
+    : `/static-api/replay/${round}/timeline.json.gz?v=${STATIC_REPLAY_VERSION}`;
+  const res = await fetch(url);
   if (!res.ok) throw new Error(`Replay timeline unavailable (HTTP ${res.status})`);
-  return res.json() as Promise<ReplayTimelineBundle>;
+  return base ? (res.json() as Promise<ReplayTimelineBundle>) : decodeStaticGzipJson<ReplayTimelineBundle>(res);
 }
 
 export async function fetchReplayPositions(round: number): Promise<ReplayPositionsBundle> {
   const base = resolveReplayApiBase();
-  const res = await fetch(`${base}/api/v1/2026/rounds/${round}/replay-positions`);
+  const url = base
+    ? `${base}/api/v1/2026/rounds/${round}/replay-positions`
+    : `/static-api/replay/${round}/positions.json.gz?v=${STATIC_REPLAY_VERSION}`;
+  const res = await fetch(url);
   if (!res.ok) throw new Error(`Replay positions unavailable (HTTP ${res.status})`);
-  return res.json() as Promise<ReplayPositionsBundle>;
+  return base ? (res.json() as Promise<ReplayPositionsBundle>) : decodeStaticGzipJson<ReplayPositionsBundle>(res);
 }
 
 export async function fetchReplayTelemetry(
@@ -932,8 +949,25 @@ export async function fetchReplayTelemetry(
   drivers: string[],
 ): Promise<ReplayTelemetryCompareBundle> {
   const base = resolveReplayApiBase();
-  const q = encodeURIComponent(drivers.join(","));
-  const res = await fetch(`${base}/api/v1/2026/rounds/${round}/replay-telemetry?drivers=${q}`);
-  if (!res.ok) throw new Error(`Replay telemetry unavailable (HTTP ${res.status})`);
-  return res.json() as Promise<ReplayTelemetryCompareBundle>;
+  if (base) {
+    const q = encodeURIComponent(drivers.join(","));
+    const res = await fetch(`${base}/api/v1/2026/rounds/${round}/replay-telemetry?drivers=${q}`);
+    if (!res.ok) throw new Error(`Replay telemetry unavailable (HTTP ${res.status})`);
+    return res.json() as Promise<ReplayTelemetryCompareBundle>;
+  }
+  const entries = await Promise.all(
+    drivers.map(async (drv) => {
+      const code = drv.toUpperCase();
+      const res = await fetch(
+        `/static-api/replay/${round}/drivers/${encodeURIComponent(code)}.json.gz?v=${STATIC_REPLAY_VERSION}`,
+      );
+      if (!res.ok) throw new Error(`Replay telemetry unavailable for ${code} (HTTP ${res.status})`);
+      const data = await decodeStaticGzipJson<unknown>(res);
+      return [code, data] as const;
+    }),
+  );
+  return {
+    round,
+    drivers: Object.fromEntries(entries),
+  } as unknown as ReplayTelemetryCompareBundle;
 }

@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { PublicSiteLayout } from "@/components/layout/PublicSiteLayout";
-import { getCarImage } from "@/lib/assets";
+import heroCar from "@/assets/cars/Red Bull Racing.avif?url";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -155,7 +155,6 @@ function PublicHomePage() {
   const [activeId, setActiveId] = useState<string>(FEATURES[0].id);
   const [scrollY, setScrollY] = useState(0);
   const activeFeature = FEATURES.find((f) => f.id === activeId) ?? FEATURES[0];
-  const heroCar = getCarImage("ferrari") ?? getCarImage("mercedes");
 
   useEffect(() => {
     const onScroll = () => setScrollY(window.scrollY);

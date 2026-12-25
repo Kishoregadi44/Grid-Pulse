@@ -1,0 +1,17 @@
+# Exclude raw lap JSONs, acquisition caches, dev data, and frontend node_modules from backend builds
+.git
+**/__pycache__
+**/*.pyc
+backend/dev-data
+backend/data/openf1_2026
+backend/data/tracinginsights_2026/**/1*.json
+backend/data/tracinginsights_2026/**/2*.json
+backend/data/tracinginsights_2026/**/3*.json
+backend/data/tracinginsights_2026/**/4*.json
+backend/data/tracinginsights_2026/**/5*.json
+backend/data/tracinginsights_2026/**/6*.json
+backend/data/tracinginsights_2026/**/7*.json
+backend/data/tracinginsights_2026/**/8*.json
+backend/data/tracinginsights_2026/**/9*.json
+race-control-prime-main/race-control-prime-main/node_modules
+race-control-prime-main/race-control-prime-main/.output

@@ -1,0 +1,17 @@
+node_modules/
+.output/
+.wrangler/
+.nitro/
+.tanstack/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+!.env.example
+backend/data/
+backend/dev-data/
+*.db
+*.sqlite
+*.json.gz
+*.log

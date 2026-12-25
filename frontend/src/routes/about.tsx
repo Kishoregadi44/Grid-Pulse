@@ -42,35 +42,34 @@ function AboutPage() {
           }}
         />
 
-        {/* Exact attached Max Verstappen helmet portrait — seamless right-side blend, no card */}
+        {/* Exact attached Max Verstappen helmet portrait — seamless right-side blend, no vertical seam */}
         <div
-          className="pointer-events-none absolute inset-y-0 right-0 w-full md:w-[62%] lg:w-[58%]"
-          style={{ transform: `translate3d(0, ${portraitShift}px, 0)` }}
+          className="pointer-events-none absolute inset-y-0 right-0 w-full md:w-[68%] lg:w-[64%]"
+          style={{
+            transform: `translate3d(0, ${portraitShift}px, 0)`,
+            maskImage:
+              "linear-gradient(to left, rgba(0,0,0,1) 42%, rgba(0,0,0,0.65) 68%, rgba(0,0,0,0.18) 86%, rgba(0,0,0,0) 100%)",
+            WebkitMaskImage:
+              "linear-gradient(to left, rgba(0,0,0,1) 42%, rgba(0,0,0,0.65) 68%, rgba(0,0,0,0.18) 86%, rgba(0,0,0,0) 100%)",
+          }}
         >
           <img
             src={maxHelmetPortrait}
             alt="Max Verstappen racing helmet"
-            className="h-full w-full object-cover object-[58%_22%] opacity-85 md:opacity-95"
-            style={{
-              maskImage:
-                "linear-gradient(to left, rgba(0,0,0,0.95) 45%, rgba(0,0,0,0.45) 75%, rgba(0,0,0,0) 100%)",
-              WebkitMaskImage:
-                "linear-gradient(to left, rgba(0,0,0,0.95) 45%, rgba(0,0,0,0.45) 75%, rgba(0,0,0,0) 100%)",
-            }}
+            className="h-full w-full object-cover object-[58%_22%] opacity-90"
           />
-          {/* Controlled dark/red overlays so visor & lion graphics remain crisp and foreground text pops */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(to right, rgba(20,2,3,0.95) 0%, rgba(20,2,3,0.5) 38%, rgba(10,2,3,0.22) 100%)",
+                "linear-gradient(to top, #050608 0%, rgba(5,6,8,0.28) 22%, transparent 55%)",
             }}
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(to top, #050608 0%, rgba(5,6,8,0.35) 20%, transparent 55%)",
+                "radial-gradient(circle at 60% 35%, rgba(225,6,0,0.08) 0%, rgba(20,2,3,0.45) 100%)",
             }}
           />
         </div>

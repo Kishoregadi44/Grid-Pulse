@@ -155,7 +155,7 @@ function PublicHomePage() {
   const [activeId, setActiveId] = useState<string>(FEATURES[0].id);
   const [scrollY, setScrollY] = useState(0);
   const activeFeature = FEATURES.find((f) => f.id === activeId) ?? FEATURES[0];
-  const heroCar = getCarImage("red-bull") ?? getCarImage("ferrari") ?? getCarImage("mercedes");
+  const heroCar = getCarImage("ferrari") ?? getCarImage("mercedes");
 
   useEffect(() => {
     const onScroll = () => setScrollY(window.scrollY);

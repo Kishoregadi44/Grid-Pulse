@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Link, useLocation } from "@tanstack/react-router";
+import gpLogoRed from "@/assets/brand/gp-logo-red.png?url";
 import {
   Home,
   Flag,
@@ -107,10 +108,12 @@ export function AppSidebar() {
   return (
     <Sidebar collapsible="icon" className="border-r border-white/[0.08] bg-[#080a0e]">
       <SidebarHeader className="flex h-14 items-center justify-center border-b border-white/[0.08] px-4">
-        <Link to="/" className="flex w-full items-center gap-2.5 overflow-hidden">
-          <div className="grid h-7 w-7 shrink-0 place-items-center rounded bg-[#e10600] font-mono text-xs font-black text-white">
-            G
-          </div>
+        <Link to="/dashboard" className="flex w-full items-center gap-2.5 overflow-hidden">
+          <img
+            src={gpLogoRed}
+            alt="Grid Pulse"
+            className="h-7 w-auto shrink-0 object-contain"
+          />
           {!collapsed && (
             <div className="flex items-baseline gap-1 whitespace-nowrap">
               <span className="text-[13px] font-bold tracking-tight">GRID</span>

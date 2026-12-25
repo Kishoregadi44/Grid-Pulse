@@ -1,6 +1,9 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
+import gpLogoBlack from "@/assets/brand/gp-logo-black.png?url";
+import gpLogoWhite from "@/assets/brand/gp-logo-white.png?url";
+import gpLogoRed from "@/assets/brand/gp-logo-red.png?url";
 
 interface PublicSiteLayoutProps {
   children: ReactNode;
@@ -62,13 +65,11 @@ export function PublicSiteLayout({ children, variant = "dark" }: PublicSiteLayou
       >
         <div className="mx-auto flex h-[68px] max-w-[1380px] items-center justify-between px-6 sm:px-10">
           <Link to="/" className="flex items-center gap-2.5">
-            <span
-              className={`grid h-7 w-7 place-items-center rounded font-mono text-xs font-black ${
-                isRed && !scrolled ? "bg-white text-[#b80000]" : "bg-[#e10600] text-white"
-              }`}
-            >
-              G
-            </span>
+            <img
+              src={isRed && !scrolled ? gpLogoBlack : gpLogoRed}
+              alt="Grid Pulse logo"
+              className="h-8 w-auto object-contain"
+            />
             <span className="text-[16px] font-bold tracking-tight text-white">Grid Pulse</span>
           </Link>
 
@@ -151,9 +152,7 @@ export function PublicSiteLayout({ children, variant = "dark" }: PublicSiteLayou
           <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_0.75fr_0.9fr_0.9fr_0.9fr]">
             <div className="space-y-4">
               <Link to="/" className="flex items-center gap-2.5">
-                <span className="grid h-6 w-6 place-items-center rounded bg-[#e10600] font-mono text-[11px] font-black text-white">
-                  G
-                </span>
+                <img src={gpLogoWhite} alt="Grid Pulse logo" className="h-7 w-auto object-contain" />
                 <span className="text-[15px] font-bold tracking-tight">Grid Pulse</span>
               </Link>
               <p className="max-w-xs text-[12px] leading-relaxed text-white/45">

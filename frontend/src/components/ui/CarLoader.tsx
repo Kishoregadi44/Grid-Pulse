@@ -1,4 +1,4 @@
-import loadingCarUrl from "@/assets/editorial/loading-car.png?url";
+import loadingCarUrl from "@/assets/editorial/loading-car-v2.png?url";
 
 export function CarLoader() {
   return (
@@ -10,7 +10,7 @@ export function CarLoader() {
       <img
         src={loadingCarUrl}
         alt=""
-        className="w-[150px] select-none object-contain motion-safe:animate-pulse sm:w-[200px]"
+        className="w-[150px] select-none object-contain sm:w-[200px]"
         style={{ height: "auto" }}
       />
     </div>

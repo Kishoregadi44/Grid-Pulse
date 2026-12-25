@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PublicSiteLayout } from "@/components/layout/PublicSiteLayout";
-import maxHelmetPortrait from "@/assets/editorial/max-verstappen-helmet.jpg?url";
+import maxVerstappenInk from "@/assets/editorial/max-verstappen-ink.png?url";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -19,45 +19,36 @@ export const Route = createFileRoute("/about")({
 function AboutPage() {
   return (
     <PublicSiteLayout variant="red">
-      {/* Single full-height editorial About section matching reference composition */}
+      {/* Navbar -> Single full-height editorial About section -> Dark Footer */}
       <section
         className="relative flex min-h-screen items-center overflow-hidden pt-[68px]"
         style={{
           background:
-            "linear-gradient(180deg, #e10600 0%, #c80000 50%, #7a0000 100%)",
+            "linear-gradient(180deg, #e10600 0%, #c60000 54%, #760000 100%)",
         }}
       >
-        {/* Strictly black-and-white Max Verstappen portrait blended into the red backdrop */}
-        <div
-          className="pointer-events-none absolute inset-y-0 right-0 w-[92%] sm:w-[66%] md:w-[54%] lg:w-[46%]"
-          style={{
-            maskImage:
-              "linear-gradient(to left, rgba(0,0,0,1) 42%, rgba(0,0,0,0.55) 72%, rgba(0,0,0,0) 100%)",
-            WebkitMaskImage:
-              "linear-gradient(to left, rgba(0,0,0,1) 42%, rgba(0,0,0,0.55) 72%, rgba(0,0,0,0) 100%)",
-          }}
-        >
+        {/* Transparent black-ink Max Verstappen illustration — red gradient shines right through */}
+        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-end justify-end overflow-hidden md:w-[52%] lg:w-[48%]">
           <img
-            src={maxHelmetPortrait}
-            alt="Max Verstappen helmet"
-            className="h-full w-full object-cover object-[56%_22%] mix-blend-multiply opacity-65 sm:opacity-75"
+            src={maxVerstappenInk}
+            alt="Max Verstappen helmet and racing suit illustration"
+            className="h-[72%] w-auto max-w-none translate-x-[12%] object-contain object-bottom opacity-[0.22] sm:h-[82%] sm:translate-x-[6%] sm:opacity-[0.3] md:h-[90%] md:translate-x-0 md:opacity-[0.72] lg:h-[94%]"
             style={{
-              filter: "grayscale(100%) contrast(1.25) brightness(0.92)",
               maskImage:
-                "linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,0.92) 20%, rgba(0,0,0,1) 90%, rgba(0,0,0,0.25) 100%)",
+                "linear-gradient(to left, rgba(0,0,0,1) 62%, rgba(0,0,0,0.45) 86%, rgba(0,0,0,0) 100%)",
               WebkitMaskImage:
-                "linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,0.92) 20%, rgba(0,0,0,1) 90%, rgba(0,0,0,0.25) 100%)",
+                "linear-gradient(to left, rgba(0,0,0,1) 62%, rgba(0,0,0,0.45) 86%, rgba(0,0,0,0) 100%)",
             }}
           />
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-[1380px] px-6 py-16 sm:px-10">
-          <div className="max-w-[600px]">
-            <h1 className="text-[44px] font-bold tracking-tight text-white sm:text-[52px]">
-              About
+          <div className="max-w-[590px]">
+            <h1 className="font-['Playfair_Display',Georgia,serif] text-[56px] font-semibold italic leading-none tracking-tight text-white sm:text-[72px]">
+              About.
             </h1>
 
-            <div className="mt-7 space-y-5 text-[16px] font-normal leading-[1.65] text-white sm:text-[17px]">
+            <div className="mt-8 space-y-5 text-[16px] font-normal leading-[1.68] text-white sm:text-[17px]">
               <p>
                 Grid Pulse was born from a passion for Formula 1 and a curiosity about everything
                 that happens beyond the broadcast. Every lap, every strategic decision and every
@@ -75,7 +66,7 @@ function AboutPage() {
               <p>Join us in exploring the place where racing meets data.</p>
             </div>
 
-            <div className="mt-9 font-['Caveat',cursive] text-[40px] leading-none text-white">
+            <div className="mt-9 font-['Caveat',cursive] text-[42px] leading-none text-white">
               Grid Pulse
             </div>
 

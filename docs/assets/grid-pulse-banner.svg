@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-label="Grid Pulse — Beyond the Lap. Into the Data.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07090d"/>
+      <stop offset="55%" stop-color="#0b0e14"/>
+      <stop offset="100%" stop-color="#11151f"/>
+    </linearGradient>
+    <linearGradient id="redGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e10600" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#e10600" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ff3b30" stop-opacity="0.15"/>
+    </linearGradient>
+    <radialGradient id="ambient" cx="18%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#e10600" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#e10600" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="pulseStroke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e10600" stop-opacity="0.2"/>
+      <stop offset="35%" stop-color="#e10600" stop-opacity="1"/>
+      <stop offset="72%" stop-color="#ff453a" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#e10600" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="320" rx="16" fill="url(#bg)"/>
+  <rect width="1280" height="320" rx="16" fill="url(#grid)"/>
+  <rect width="1280" height="320" rx="16" fill="url(#ambient)"/>
+
+  <!-- Subtle outer frame -->
+  <rect x="0.5" y="0.5" width="1279" height="319" rx="15.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+
+  <!-- Top accent bar -->
+  <rect x="0" y="0" width="1280" height="3" rx="1.5" fill="url(#redGlow)"/>
+
+  <!-- Subtle racing kerb / sector stripes bottom-right -->
+  <g transform="translate(1030 278) skewX(-28)" opacity="0.85">
+    <rect x="0" y="0" width="34" height="6" fill="#e10600"/>
+    <rect x="44" y="0" width="34" height="6" fill="#ffffff" fill-opacity="0.18"/>
+    <rect x="88" y="0" width="34" height="6" fill="#e10600"/>
+    <rect x="132" y="0" width="34" height="6" fill="#ffffff" fill-opacity="0.18"/>
+  </g>
+
+  <!-- Telemetry pulse waveform background -->
+  <polyline
+    points="0,232 160,232 230,232 260,214 282,250 310,162 336,262 362,194 388,232 540,232 610,232 640,218 670,240 704,148 730,264 756,198 784,232 950,232 1010,232 1044,174 1072,252 1102,216 1126,232 1280,232"
+    fill="none"
+    stroke="url(#pulseStroke)"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+  />
+  <!-- Secondary reference trace -->
+  <polyline
+    points="0,232 220,232 290,224 350,204 420,220 560,232 680,212 760,202 840,226 1020,232 1090,210 1160,232 1280,232"
+    fill="none"
+    stroke="#ffffff"
+    stroke-opacity="0.09"
+    stroke-width="1.25"
+    stroke-dasharray="4 6"
+  />
+
+  <!-- Monogram badge -->
+  <g transform="translate(88 94)">
+    <rect x="0" y="0" width="76" height="76" rx="14" fill="#e10600"/>
+    <rect x="0.5" y="0.5" width="75" height="75" rx="13.5" fill="none" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="38" y="54" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="48" font-weight="900">G</text>
+  </g>
+
+  <!-- Title & Tagline -->
+  <text x="190" y="138" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="3">
+    <tspan fill="#f5f7fa">GRID</tspan>
+    <tspan fill="#e10600" dx="14">PULSE</tspan>
+  </text>
+  <text x="192" y="176" fill="#9aa4b2" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="500" letter-spacing="0.8">
+    Beyond the Lap. Into the Data.
+  </text>
+
+  <!-- Right-side minimal telemetry readout motif -->
+  <g transform="translate(970 86)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+    <rect x="0" y="0" width="222" height="92" rx="10" fill="#0d1118" fill-opacity="0.88" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="16" y="25" fill="#6b7688" font-size="11" font-weight="600" letter-spacing="1.4">REPLAY CLOCK</text>
+    <circle cx="198" cy="21" r="4" fill="#e10600"/>
+    <text x="16" y="54" fill="#f5f7fa" font-size="22" font-weight="700">~7.58 Hz</text>
+    <text x="16" y="75" fill="#7c8798" font-size="11" letter-spacing="0.6">SYNC · TELEMETRY · TIMING</text>
+  </g>
+</svg>

@@ -108,7 +108,7 @@ export function AppSidebar() {
   return (
     <Sidebar collapsible="icon" className="border-r border-white/[0.08] bg-[#080a0e]">
       <SidebarHeader className="flex h-14 items-center justify-center border-b border-white/[0.08] px-4">
-        <Link to="/dashboard" className="flex w-full items-center gap-2.5 overflow-hidden">
+        <Link to="/" className="flex w-full items-center gap-2.5 overflow-hidden">
           <img
             src={gpLogoRed}
             alt="Grid Pulse"

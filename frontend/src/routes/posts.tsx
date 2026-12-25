@@ -42,8 +42,8 @@ function PostsPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("/static-api/news.json")
-      .then((r) => (r.ok ? r.json() : { articles: [] }))
+    fetch("/api/news")
+      .then((r) => (r.ok ? r.json() : fetch("/static-api/news.json").then((s) => (s.ok ? s.json() : { articles: [] }))))
       .then((d: { articles?: NewsArticle[] }) => setArticles(d.articles ?? []))
       .catch(() => setArticles([]))
       .finally(() => setLoading(false));
